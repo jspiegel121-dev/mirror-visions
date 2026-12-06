@@ -1,0 +1,29 @@
+---
+import { site, fullAddress, directionsUrl } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap">
+    <span>{site.name} · {fullAddress}</span>
+    <span><a href={site.tel}>{site.phone}</a> · © {year}</span>
+  </div>
+</footer>
+
+<!-- Sticky contact bar, phones only -->
+<nav class:list={['callbar', { three: site.sms }]} aria-label="Quick contact">
+  <a class="btn btn-primary" href={site.tel}>Call now</a>
+  {site.sms && <a class="btn btn-ghost" href={site.sms}>Text</a>}
+  <a class="btn btn-ghost" href={directionsUrl} target="_blank" rel="noopener">Directions</a>
+</nav>
+
+<style>
+  footer{background:var(--ink);color:#b9c2d0;padding:36px 0 110px;font:500 12px/1.6 var(--mono);letter-spacing:.06em}
+  @media(min-width:720px){footer{padding-bottom:36px}}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--ink);border-top:4px solid var(--stripe)}
+  .callbar.three{grid-template-columns:1.3fr 1fr 1fr}
+  .callbar a{justify-content:center;padding:14px 10px;font-size:17px}
+  .callbar .btn-ghost{color:var(--paper);border-color:rgba(255,255,255,.35)}
+  @media(min-width:720px){.callbar{display:none}}
+</style>

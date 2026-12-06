@@ -1,0 +1,176 @@
+---
+import { site, units } from '../data/site';
+const initial = 1; // Mid-size selected by default
+---
+<section id="sizes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Drawn to scale</div>
+        <h2>Pick the space that fits what you own</h2>
+      </div>
+      <p>Tap a size. Every unit below is drawn at the same scale, with typical vehicles parked inside, so you can see the difference before you call.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Unit sizes">
+      {units.map((u, i) => (
+        <button
+          class="tab"
+          role="tab"
+          id={`tab-${u.id}`}
+          aria-controls={`panel-${u.id}`}
+          aria-selected={i === initial ? 'true' : 'false'}
+          tabindex={i === initial ? 0 : -1}
+          data-i={i}
+        >
+          <span class="t-name">{u.name}</span>
+          <span class="t-dim">{u.dim}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="stage">
+      <div class="plan reveal">
+        <!-- Scale: 1 ft = 10 SVG units. Units sit side by side, doors at the bottom. -->
+        <svg viewBox="0 -30 640 550" role="img" aria-labelledby="plan-title">
+          <title id="plan-title">Top-down plan of the three unit sizes drawn to scale</title>
+          <defs>
+            <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#d6cfc0" stroke-width=".6" /></pattern>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#f2b632" /></pattern>
+          </defs>
+          <rect width="640" height="520" fill="url(#grid)" />
+          <rect x="0" y="480" width="640" height="40" fill="#0f1b2d" opacity=".08" />
+          <line x1="0" y1="500" x2="640" y2="500" stroke="#0f1b2d" stroke-dasharray="14 10" stroke-width="2" opacity=".35" />
+
+          <g class="labels" font-family="JetBrains Mono, monospace">
+            <rect class="unit-rect" data-i="0" x="30" y="230" width="100" height="240" />
+            <rect class="unit-rect" data-i="1" x="160" y="20" width="140" height="450" />
+            <rect class="unit-rect" data-i="2" x="330" y="20" width="280" height="450" />
+            <rect x="40" y="466" width="80" height="8" fill="url(#hatch)" />
+            <rect x="172" y="466" width="116" height="8" fill="url(#hatch)" />
+            <rect x="345" y="466" width="250" height="8" fill="url(#hatch)" />
+            <text class="lbl" data-i="0" x="80" y="220" text-anchor="middle">10×24</text>
+            <text class="lbl" data-i="1" x="230" y="10" text-anchor="middle">14×45</text>
+            <text class="lbl" data-i="2" x="470" y="10" text-anchor="middle">28×45</text>
+          </g>
+
+          <g fill="#0f1b2d">
+            <!-- Car, about 6 × 15 ft -->
+            <g class="veh" data-i="0">
+              <rect x="50" y="300" width="60" height="150" rx="16" />
+              <rect x="58" y="330" width="44" height="28" rx="5" fill="#f4f1ea" opacity=".35" />
+              <rect x="58" y="400" width="44" height="22" rx="5" fill="#f4f1ea" opacity=".35" />
+            </g>
+            <!-- RV, about 35 ft -->
+            <g class="veh" data-i="1">
+              <rect x="187" y="80" width="86" height="350" rx="10" />
+              <rect x="195" y="395" width="70" height="26" rx="4" fill="#f4f1ea" opacity=".35" />
+              <rect x="199" y="110" width="62" height="40" rx="3" fill="#f4f1ea" opacity=".2" />
+              <rect x="199" y="170" width="62" height="40" rx="3" fill="#f4f1ea" opacity=".2" />
+            </g>
+            <!-- Large RV + boat on trailer -->
+            <g class="veh" data-i="2">
+              <rect x="350" y="50" width="88" height="380" rx="10" />
+              <rect x="358" y="395" width="72" height="26" rx="4" fill="#f4f1ea" opacity=".35" />
+              <path d="M500 200 q40 -40 80 0 v200 h-80z" />
+              <rect x="537" y="400" width="6" height="50" />
+              <rect x="500" y="320" width="80" height="8" fill="#f4f1ea" opacity=".3" />
+            </g>
+          </g>
+        </svg>
+        <div class="legend"><span>■ Unit outline · 1 grid square = 1 ft</span><span>▨ Roll-up door</span></div>
+      </div>
+
+      <div class="reveal">
+        {units.map((u, i) => (
+          <div class="info" role="tabpanel" id={`panel-${u.id}`} aria-labelledby={`tab-${u.id}`} hidden={i !== initial}>
+            <div class="eyebrow">{u.name}</div>
+            <h3>{u.dim}</h3>
+            <div class="sq">{u.sq}</div>
+            {u.price && <div class="price">From <strong>{u.price}</strong>/month</div>}
+            <p>{u.desc}</p>
+            <ul class="fits">{u.fits.map((f) => <li>{f}</li>)}</ul>
+            <a class="btn btn-primary" href={site.tel}>Ask about a {u.dim}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="addon reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#f2b632" /></svg>
+      <p><strong>Need power?</strong> Electrical access is available on any unit for <strong>{site.electricPrice}</strong> — keep a battery tender or trickle charger running all winter.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.getElementById('sizes')!;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('.tab')];
+  const panels = [...root.querySelectorAll<HTMLElement>('.info')];
+  const rects = [...root.querySelectorAll<SVGRectElement>('.unit-rect')];
+  const vehs = [...root.querySelectorAll<SVGGElement>('.veh')];
+  const labels = [...root.querySelectorAll<SVGTextElement>('.lbl')];
+
+  function show(i: number) {
+    tabs.forEach((t, k) => {
+      t.setAttribute('aria-selected', String(k === i));
+      t.tabIndex = k === i ? 0 : -1;
+    });
+    panels.forEach((p, k) => (p.hidden = k !== i));
+    rects.forEach((r, k) => r.classList.toggle('active', k === i));
+    labels.forEach((l, k) => l.classList.toggle('active', k === i));
+    vehs.forEach((g, k) => g.classList.toggle('active', k === i));
+  }
+
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => show(k));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = (k + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[n].focus();
+      show(n);
+    });
+  });
+  rects.forEach((r, k) => r.addEventListener('click', () => show(k)));
+
+  show(tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+</script>
+
+<style>
+  #sizes{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden}
+  .tab{appearance:none;border:0;background:var(--white);color:var(--ink);cursor:pointer;padding:16px 10px;text-align:left;border-right:2px solid var(--ink);font:inherit}
+  .tab:last-child{border-right:0}
+  .t-name{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .t-dim{display:block;font:700 clamp(22px,3.4vw,34px)/1.1 var(--display);margin-top:6px}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .tab[aria-selected="true"] .t-name{color:var(--stripe)}
+  .tab:hover:not([aria-selected="true"]){background:var(--paper)}
+
+  .stage{display:grid;gap:32px;margin-top:32px}
+  @media(min-width:960px){.stage{grid-template-columns:1.5fr 1fr;align-items:center}}
+  .plan{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .plan svg{width:100%;height:auto;display:block}
+  .legend{display:flex;justify-content:space-between;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:12px;gap:12px;flex-wrap:wrap}
+  .unit-rect{fill:#fff;stroke:#b9b2a3;stroke-width:2;cursor:pointer;transition:fill .25s, stroke .25s}
+  .unit-rect.active{fill:#fff7df;stroke:var(--ink);stroke-width:4}
+  /* Labels are sized in drawing units, so they scale with the drawing: bigger on small screens. */
+  .lbl{font-size:13px;fill:var(--muted)}
+  .lbl.active{fill:var(--ink);font-weight:700}
+  @media(max-width:959px){.lbl{font-size:22px}}
+  @media(max-width:600px){.lbl{font-size:30px}}
+  .price{font:600 18px/1.2 var(--body);margin:-6px 0 16px}
+  .price strong{font:700 28px/1 var(--display)}
+  .veh{opacity:.12;transition:opacity .3s}
+  .veh.active{opacity:1}
+
+  .info h3{font-size:clamp(44px,6vw,64px);margin-top:14px}
+  .sq{font:500 13px/1 var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin:10px 0 18px}
+  .info p{margin:0 0 18px;font-size:19px}
+  .fits{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px}
+  .fits li{font:600 14px/1 var(--body);border:1.5px solid var(--ink);border-radius:99px;padding:8px 12px}
+
+  .addon{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-left:6px solid var(--stripe);padding:16px 18px;margin-top:36px;border-radius:0 var(--radius) var(--radius) 0}
+  .addon svg{flex:none;width:26px;height:26px;margin-top:2px}
+  .addon p{margin:0}
+</style>

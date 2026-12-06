@@ -1,0 +1,23 @@
+---
+const items = ['Cars', 'Boats', 'RVs', 'Campers', 'Equipment', 'Inventory'];
+---
+<section aria-labelledby="ideal-h">
+  <div class="wrap">
+    <div class="eyebrow reveal" id="ideal-h">Built for what you own</div>
+    <div class="ideal reveal">
+      {items.map((item, i) => (
+        <>
+          {i > 0 && <i aria-hidden="true"></i>}
+          <span>{item}</span>
+        </>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ideal{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:22px}
+  span{font:700 clamp(34px,6vw,68px)/1.05 var(--display);text-transform:uppercase}
+  span:nth-of-type(even){color:var(--muted)}
+  i{width:14px;height:14px;background:var(--stripe);transform:rotate(45deg);display:inline-block}
+</style>

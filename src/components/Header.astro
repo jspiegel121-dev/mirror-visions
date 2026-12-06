@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import PhoneIcon from './PhoneIcon.astro';
+import logo from '../assets/logo.png';
+
+const links = [
+  { href: '#sizes', label: 'Unit sizes' },
+  { href: '#savings', label: 'Save more' },
+  { href: '#location', label: 'Location' },
+  { href: '#faq', label: 'FAQ' },
+];
+---
+<header>
+  <div class="wrap nav">
+    <a href="#top" aria-label={`${site.name} home`}>
+      <Image src={logo} alt={site.name} width={149} height={34} densities={[1, 2]} loading="eager" />
+    </a>
+    <ul>
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <a class="btn" href={site.tel} aria-label={`Call ${site.phone}`}>
+      <PhoneIcon />
+      <span>{site.phone}</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  header{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+  .nav img{height:34px;width:auto}
+  ul{display:none;list-style:none;margin:0;padding:0;gap:28px}
+  ul a{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-2)}
+  ul a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--stripe);text-decoration-thickness:3px;text-underline-offset:6px}
+  .btn{padding:11px 16px;font-size:16px;background:var(--ink);color:var(--paper)}
+  .btn:hover{background:var(--ink-2)}
+  @media(min-width:880px){ul{display:flex}}
+  @media(max-width:520px){.btn span{display:none}.btn{padding:11px 12px}}
+</style>

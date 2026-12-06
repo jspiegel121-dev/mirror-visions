@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { site } from '../data/site';
+import facilityPhoto from '../assets/storage-facility.jpg';
+
+// Social preview and search data need absolute URLs to a real file.
+const ogImage = await getImage({ src: facilityPhoto, width: 1200, format: 'jpg' });
+const ogImageUrl = new URL(ogImage.src, Astro.site).href;
+// Files in public/ need the base path when the site lives in a subfolder (GitHub Pages).
+const asset = (file: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${file}`;
+const logoUrl = new URL(asset('icon-512.png'), Astro.site).href;
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${site.name} | RV, Boat & Vehicle Storage in ${site.city}, ${site.region}`,
+  description = `Drive-up RV, boat, car and equipment storage under a mile from downtown ${site.city}, Indiana. 24-hour access, 24-hour video surveillance, lock included. Call ${site.phone}.`,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SelfStorage',
+  name: site.name,
+  image: ogImageUrl,
+  logo: logoUrl,
+  url: site.url,
+  telephone: '+1-765-676-9600',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.street,
+    addressLocality: site.city,
+    addressRegion: site.region,
+    postalCode: site.zip,
+    addressCountry: 'US',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={`${site.name} — ${site.city}, ${site.region}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f1b2d" />
+    <link rel="icon" type="image/png" sizes="48x48" href={asset('favicon-48.png')} />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.12 }
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('in'));
+      }
+
+      // When someone jumps to a section from the menu, show it at once instead of fading in.
+      function revealTarget() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = id ? document.getElementById(id) : null;
+        target?.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+      }
+      window.addEventListener('hashchange', revealTarget);
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest?.('a[href^="#"]');
+        if (!a) return;
+        const target = document.getElementById(a.getAttribute('href')!.slice(1));
+        target?.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+      });
+      revealTarget();
+    </script>
+  </body>
+</html>

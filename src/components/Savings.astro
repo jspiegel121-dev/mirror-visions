@@ -1,0 +1,44 @@
+---
+import { site } from '../data/site';
+---
+<section id="savings">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Ways to save</div>
+        <h2>Two easy ways to lower your rate</h2>
+      </div>
+      <p>Ask about either one when you call — we're happy to walk you through the numbers.</p>
+    </div>
+    <div class="grid">
+      <div class="save best reveal">
+        <span class="tag">Best value</span>
+        <div class="num" aria-hidden="true">01</div>
+        <h3>Pay annually</h3>
+        <p>Cover the year up front and lock in a discounted rate. No monthly reminders, no rate creep.</p>
+        <a href={site.tel}>Ask about the annual rate →</a>
+      </div>
+      <div class="save reveal">
+        <div class="num" aria-hidden="true">02</div>
+        <h3>Split a unit</h3>
+        <p>Share a 14' × 45' or 28' × 45' unit with a friend or family member and divide the cost — more room for less money per person.</p>
+        <a href={site.tel}>Ask about sharing →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #savings{background:var(--ink);color:var(--paper)}
+  #savings .eyebrow, #savings .section-head p{color:#b9c2d0}
+  .grid{display:grid;gap:20px}
+  @media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+  .save{border:1.5px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:34px 28px;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
+  .save.best{border-color:var(--stripe)}
+  .tag{position:absolute;top:-12px;left:24px;background:var(--stripe);color:var(--stripe-ink);font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:2px}
+  .num{font:800 72px/1 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--stripe);margin-bottom:12px}
+  .save h3{font-size:34px;margin-bottom:12px}
+  .save p{margin:0 0 12px;color:#d5dbe4}
+  .save a{display:inline-flex;align-items:center;min-height:44px;font:600 16px/1.2 var(--body);color:var(--stripe);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+  .save a:hover{text-decoration-thickness:3px}
+</style>

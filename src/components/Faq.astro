@@ -1,0 +1,43 @@
+---
+import { faqs } from '../data/site';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
+  })),
+};
+---
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Good questions</div>
+        <h2>Before you call</h2>
+      </div>
+    </div>
+    <div class="faq reveal">
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary>{f.q}</summary>
+          <p set:html={f.a} />
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>
+
+<style>
+  .faq{max-width:860px}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font:700 clamp(22px,3vw,28px)/1.15 var(--display);text-transform:uppercase}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font:500 28px/1 var(--mono);color:var(--muted);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:0 0 22px;color:var(--ink-2);max-width:62ch}
+  details p :global(a){font-weight:600;color:var(--ink);text-decoration-color:var(--stripe);text-decoration-thickness:3px;text-underline-offset:4px;padding:10px 0}
+</style>

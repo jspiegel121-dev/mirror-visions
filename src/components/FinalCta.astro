@@ -1,0 +1,26 @@
+---
+import { site } from '../data/site';
+---
+<section class="final">
+  <div class="wrap">
+    <div class="eyebrow">Ready when you are</div>
+    <h2>Reserve your unit today</h2>
+    <a class="phone" href={site.tel}>{site.phone}</a>
+    <p>
+      {site.sms
+        ? 'Call or text to check availability, ask about the annual discount, or ask about sharing a unit.'
+        : 'Call to check availability, ask about the annual discount, or ask about sharing a unit.'}
+    </p>
+    {site.sms && <a class="btn text" href={site.sms}>Text us instead</a>}
+  </div>
+</section>
+
+<style>
+  .final{background:var(--stripe);color:var(--stripe-ink);padding:80px 0;position:relative;overflow:hidden}
+  .final::before{content:"";position:absolute;inset:0 0 auto 0;height:14px;background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,transparent 14px 28px)}
+  .eyebrow{color:var(--stripe-ink)}
+  h2{font-size:clamp(48px,9vw,120px);margin-top:16px}
+  .phone{display:inline-block;font:800 clamp(40px,8vw,96px)/1 var(--display);text-decoration:none;margin:18px 0 26px;border-bottom:6px solid var(--ink)}
+  p{max-width:52ch;font-size:19px;margin:0}
+  .text{margin-top:24px;background:var(--ink);color:var(--paper)}
+</style>

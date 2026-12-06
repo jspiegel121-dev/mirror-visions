@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import PhoneIcon from './PhoneIcon.astro';
+import facilityPhoto from '../assets/storage-facility.jpg';
+
+const facts = [
+  { big: '24/7', small: 'Gate access' },
+  { big: '24/7', small: 'Video surveillance' },
+  { big: '3', small: 'Unit sizes, up to 1,260 sq ft' },
+  { big: '<1 mi', small: `From downtown ${site.city}` },
+];
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">{site.city}, Indiana · Drive-up storage</div>
+      <h1>
+        <span>Park the RV.</span>
+        <span>Stow the boat.</span>
+        <span><em>Drive away.</em></span>
+      </h1>
+    </div>
+    <div>
+      <p class="lede">
+        Drive-up RV, boat and vehicle storage under a mile from downtown {site.city}. Every unit is
+        individually secured, open 24 hours, watched 24 hours, and comes with the lock already on the door.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={site.tel}><PhoneIcon /> Check availability</a>
+        {site.sms
+          ? <a class="btn btn-ghost" href={site.sms}>Text us</a>
+          : <a class="btn btn-ghost" href="#sizes">Compare unit sizes</a>}
+      </div>
+    </div>
+  </div>
+  <div class="photo">
+    <Image
+      src={facilityPhoto}
+      alt={`${site.name} buildings with large drive-up doors in ${site.city}, Indiana`}
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="facts">
+    <ul class="wrap">
+      {facts.map((f) => <li><b>{f.big}</b><span>{f.small}</span></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero{padding:56px 0 0}
+  .hero-grid{display:grid;gap:32px;align-items:end}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.6fr 1fr;gap:56px}}
+  h1{font-size:clamp(46px,8vw,100px);margin-top:18px}
+  h1 span{display:block;white-space:nowrap}
+  h1 em{font-style:normal;color:var(--white);background:var(--ink);padding:0 .12em}
+  .lede{font-size:clamp(18px,2vw,21px);color:var(--ink-2);max-width:36ch;margin:0 0 26px}
+  .photo{margin-top:48px;border-top:10px solid transparent;border-image:repeating-linear-gradient(-45deg,var(--stripe) 0 14px,var(--ink) 14px 28px) 10;background:var(--paper-2)}
+  .photo img{width:100%;height:clamp(240px,38vw,460px);object-fit:cover;object-position:center 60%}
+  .facts{background:var(--ink);color:var(--paper)}
+  .facts ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:820px){.facts ul{grid-template-columns:repeat(4,1fr)}}
+  .facts li{padding:22px 16px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+  @media(min-width:720px){.facts li{padding:26px 32px}}
+  .facts b{display:block;font:700 38px/1 var(--display);color:var(--stripe)}
+  .facts span{font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+</style>
