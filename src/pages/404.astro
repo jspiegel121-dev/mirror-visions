@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PhoneIcon from '../components/PhoneIcon.astro';
+import { site } from '../data/site';
+
+// Always end with a slash so links work when the site lives in a subfolder (GitHub Pages).
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const links = [
+  { href: `${home}#sizes`, label: 'Unit sizes' },
+  { href: `${home}#location`, label: 'Location & directions' },
+  { href: `${home}#faq`, label: 'Questions & answers' },
+];
+---
+<Base title={`Page not found | ${site.name}`} description={`This page doesn't exist. Head back to ${site.name} or call ${site.phone}.`} noindex>
+  <Header onHome={false} />
+  <main id="top">
+    <section class="nf">
+      <div class="wrap grid">
+        <div class="copy">
+          <p class="eyebrow">Error 404 · Page not found</p>
+          <h1>This space is empty.</h1>
+          <p class="lede">
+            There's no page at this address. It may have moved when the site was updated, or the link has a typo.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href={home}>Back to home</a>
+            <a class="btn btn-ghost" href={site.tel}>
+              <PhoneIcon />
+              <span>Call {site.phone}</span>
+            </a>
+          </div>
+          <nav aria-label="Popular sections">
+            <p class="eyebrow">Or go straight to</p>
+            <ul>
+              {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            </ul>
+          </nav>
+        </div>
+
+        <!-- An empty parking bay with "404" painted where the space number goes -->
+        <svg class="bay" viewBox="0 0 360 300" role="img" aria-label="An empty parking space marked 404">
+          <defs>
+            <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <rect width="8" height="16" fill="#f2b632" />
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="360" height="300" rx="4" fill="#0f1b2d" />
+          <g fill="#f2b632">
+            <rect x="40" y="28" width="10" height="244" />
+            <rect x="310" y="28" width="10" height="244" />
+            <rect x="40" y="28" width="280" height="10" />
+          </g>
+          <rect x="50" y="248" width="260" height="24" fill="url(#hatch)" opacity=".85" />
+          <text x="180" y="180" text-anchor="middle" class="num">404</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .nf{padding:72px 0 96px}
+  @media(max-width:720px){.nf{padding:48px 0 72px}}
+  .grid{display:grid;gap:44px;align-items:center}
+  @media(min-width:900px){.grid{grid-template-columns:1.15fr 1fr;gap:64px}}
+  h1{font-size:clamp(52px,9vw,104px);margin:18px 0 20px}
+  .lede{margin:0 0 28px;color:var(--muted);max-width:44ch;font-size:19px}
+  .btn-ghost svg{width:18px;height:18px}
+  nav{margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+  nav ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 28px}
+  nav a{display:inline-flex;align-items:center;min-height:44px;font:600 20px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--stripe);text-decoration-thickness:3px;text-underline-offset:6px}
+  nav a:hover{text-decoration-color:var(--ink)}
+  .bay{width:100%;max-width:520px;height:auto;justify-self:center}
+  .num{font:800 118px/1 var(--display);fill:#f4f1ea;letter-spacing:.02em;opacity:.92}
+</style>

@@ -14,9 +14,12 @@ const logoUrl = new URL(asset('icon-512.png'), Astro.site).href;
 interface Props {
   title?: string;
   description?: string;
+  /** Keep this page out of search results (used by the not found page). */
+  noindex?: boolean;
 }
 
 const {
+  noindex = false,
   title = `${site.name} | RV, Boat & Vehicle Storage in ${site.city}, ${site.region}`,
   description = `Drive-up RV, boat, car and equipment storage under a mile from downtown ${site.city}, Indiana. 24-hour access, 24-hour video surveillance, lock included. Call ${site.phone}.`,
 } = Astro.props;
@@ -54,7 +57,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={`${site.name} — ${site.city}, ${site.region}`} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
