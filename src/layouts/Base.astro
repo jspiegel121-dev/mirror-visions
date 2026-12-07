@@ -25,6 +25,8 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// The GitHub Pages copy is built with NOINDEX=true so Google only lists mirrorvisions.com.
+const hideFromSearch = noindex || process.env.NOINDEX === 'true';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -57,7 +59,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {hideFromSearch ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={`${site.name} — ${site.city}, ${site.region}`} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
